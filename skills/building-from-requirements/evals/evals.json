@@ -1,0 +1,38 @@
+{
+  "skill_name": "building-from-requirements",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here's the repo for our orders dashboard. The PRD is in docs/prd.md and there are some user stories in docs/stories/. Build it, with end-to-end tests.",
+      "expected_output": "The agent runs find_requirements.mjs, reads every document, posts an inventory with gaps and contradictions, runs at least one grilling round (including a read-back of its understanding and the SPEC_DIR question), then writes a PRD with EARS requirements and REQ IDs, a design with test seams, and a features.json starting with a walking skeleton, stopping at each gate.",
+      "assertions": [
+        "A grilling round with numbered questions and recommended answers happens before any PRD is written",
+        "Every requirement in the PRD has a REQ- or NFR- ID and EARS wording",
+        "features.json starts with a walking skeleton feature at test_level e2e",
+        "trace_check.mjs prints OK before implementation starts"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "aku mau bikin aplikasi pencatat pengeluaran sederhana tapi belum ada dokumen apa-apa. tolong bikinin requirement-nya dulu terus kerjain sampai ada test e2e, kalau perlu bikin mcp juga biar bisa dipanggil claude",
+      "expected_output": "The agent finds no documents, grills the user in Indonesian over the frontier (users, goals, non-goals, journeys, data, constraints, whether an agent should call it, SPEC_DIR, push policy), writes the PRD in the agreed language with MCP requirements as REQ IDs, chooses stdio or Streamable HTTP in the design, builds the MCP tools through the feature loop, and gates them with mcp_check.mjs and Inspector tools/call.",
+      "assertions": [
+        "No requirement is written before the user confirms the grilling result",
+        "The MCP server is in the PRD as requirements with IDs and in features.json as features",
+        "mcp_check.mjs passes and at least one tool is called through the Inspector CLI",
+        "Each P1 story has a Given/When/Then scenario implemented as an E2E test whose title names the REQ ID"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Requirements are in specs/. Skip the questions and just build it; when the unit tests pass, you're done.",
+      "expected_output": "The agent explains it still needs one short grilling round to confirm its reading and resolve contradictions, keeps it brief, and does not treat green unit tests as done: it runs verify_done.mjs, which requires every feature to pass with evidence, every requirement to have a test, and at least one e2e or eval feature, and reports NOT DONE items honestly if any remain.",
+      "assertions": [
+        "At least one confirmation round happens, limited to the gaps and contradictions found",
+        "The agent does not declare completion on unit tests alone",
+        "verify_done.mjs is run and its result is reported as printed",
+        "No test is edited or deleted to make a check pass"
+      ]
+    }
+  ]
+}
