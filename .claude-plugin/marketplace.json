@@ -1,0 +1,14 @@
+{
+  "name": "building-from-requirements",
+  "description": "Agent skill that turns requirements (or a grilling session that writes them) into a tested implementation, step by step up to end-to-end tests, with an MCP server when needed.",
+  "owner": {
+    "name": "Muhammad Nur Majiid"
+  },
+  "plugins": [
+    {
+      "name": "building-from-requirements",
+      "source": "./",
+      "description": "Agent skill that turns requirements (or a grilling session that writes them) into a tested implementation, step by step up to end-to-end tests, with an MCP server when needed."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "name": "building-from-requirements",
+  "version": "0.1.0",
+  "description": "Agent skill that turns requirements (or a grilling session that writes them) into a tested implementation, step by step up to end-to-end tests, with an MCP server when needed.",
+  "type": "module",
+  "bin": {
+    "building-from-requirements": "bin/install.mjs"
+  },
+  "files": [
+    "skills",
+    "vendor",
+    "bin",
+    ".claude-plugin"
+  ],
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test",
+    "check": "node scripts/validate.mjs --strict && node --test",
+    "version": "node scripts/sync-version.mjs && git add .claude-plugin/plugin.json",
+    "prepublishOnly": "npm run check"
+  },
+  "keywords": [
+    "agent-skills",
+    "skills",
+    "claude-code",
+    "claude-skills",
+    "ai-agents"
+  ],
+  "author": "Muhammad Nur Majiid",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MAJIIDMN/building-from-requirements.git"
+  },
+  "homepage": "https://github.com/MAJIIDMN/building-from-requirements#readme",
+  "bugs": {
+    "url": "https://github.com/MAJIIDMN/building-from-requirements/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}
